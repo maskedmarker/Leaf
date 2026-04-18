@@ -112,7 +112,7 @@ public class SegmentIDGenImpl implements IDGen {
                 cache.put(tag, buffer);
                 logger.info("Add tag {} from db to IdCache, SegmentBuffer {}", tag, buffer);
             }
-            //cache中已失效的tags从cache删除
+            //cache中已失效的tags从cache删除            -- 移除cache有db中无的tag
             for(int i = 0; i < dbTags.size(); i++){
                 String tmp = dbTags.get(i);
                 if(removeTagsSet.contains(tmp)){
